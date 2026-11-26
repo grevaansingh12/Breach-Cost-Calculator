@@ -1,0 +1,38 @@
+{
+  "name": "Forecast desk",
+  "surface": "Breach Cost Forecast",
+  "mode": "operate",
+  "color": {
+    "ground": "#eff3f4",
+    "paper": "#fbfcfc",
+    "panel": "#e6ecee",
+    "ink": "#172126",
+    "ink-2": "#44545c",
+    "ink-3": "#5a6a72",
+    "rule": "#cfd8db",
+    "rule-soft": "#dfe6e8",
+    "grid": "#e4eaec",
+    "line-strong": "#aebcc1",
+    "axis": "#b9c6ca",
+    "ref": "#8ea0a6",
+    "track": "#a9b7bc",
+    "shell": "#0d3a44",
+    "shell-2": "#124854",
+    "shell-ink": "#eef6f7",
+    "shell-ink-2": "#a8cbd1",
+    "action": "#0d5463",
+    "action-hover": "#0a4652",
+    "focus": "#008a9e",
+    "series-before": "#a3342b",
+    "series-after": "#008a9e",
+    "amber": "#e2a03c",
+    "negative": "#8c2a22"
+  },
+  "type": {
+    "family": "Public Sans Variable",
+    "scale": { "xs": "0.75rem", "sm": "0.8125rem", "base": "0.9375rem", "md": "1.0625rem", "lg": "1.25rem", "xl": "1.875rem" }
+  },
+  "radius": { "default": "6px", "sm": "4px" },
+  "motion": { "ease": "cubic-bezier(0.16, 1, 0.3, 1)", "tween": "260ms", "gapPulse": "900ms" },
+  "layout": { "maxWidth": "1320px", "panel": "320px", "stackBelow": "1080px", "mobileBelow": "720px" }
+}
