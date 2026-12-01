@@ -156,8 +156,18 @@ const STREAM_LAMBDA = 1
 const STREAM_POISSON = 2
 const STREAM_LOSS = 3
 
-export function drawBase(freq: Triad, loss: Triad, s: SimSettings): BaseDraws {
-  const n = s.trials
+/** Hard limits, enforced in the engine as well as the UI (defense in depth). */
+export const LIMITS = { maxTrials: 50_000, maxRate: 20, maxLoss: 1e10 } as const
+
+function clampTriad(t: Triad, max: number): Triad {
+  const c = (x: number) => (Number.isFinite(x) ? Math.min(Math.max(x, 0), max) : 0)
+  return { min: c(t.min), likely: c(t.likely), max: c(t.max) }
+}
+
+export function drawBase(rawFreq: Triad, rawLoss: Triad, s: SimSettings): BaseDraws {
+  const freq = clampTriad(rawFreq, LIMITS.maxRate)
+  const loss = clampTriad(rawLoss, LIMITS.maxLoss)
+  const n = Math.min(Math.max(1, Math.floor(Number.isFinite(s.trials) ? s.trials : 1)), LIMITS.maxTrials)
   const lambda = new Float64Array(n)
   const uPoisson = new Float64Array(n)
   const count = new Uint16Array(n)

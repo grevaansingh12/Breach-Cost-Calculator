@@ -5,6 +5,9 @@ import { BENCHMARKS } from '../model/defaults'
 import { cadence, money } from '../lib/format'
 import { NumberField } from './NumberField'
 
+/** Upper bound on breaches per year: keeps the simulation fast and memory-bounded in the browser. */
+const MAX_RATE = 20
+
 interface Props {
   freq: Triad
   loss: Triad
@@ -33,9 +36,9 @@ export function Assumptions({ freq, loss, sim, onFreq, onLoss, onSim, onReset }:
       <fieldset className="group">
         <legend>Material breaches per year</legend>
         <div className="triad">
-          <NumberField label="Low" value={freq.min} onChange={(v) => onFreq({ ...freq, min: v })} step={0.05} max={50} describedBy="freq-help" />
-          <NumberField label="Most likely" value={freq.likely} onChange={(v) => onFreq({ ...freq, likely: v })} step={0.05} max={50} describedBy="freq-help" />
-          <NumberField label="High" value={freq.max} onChange={(v) => onFreq({ ...freq, max: v })} step={0.05} max={50} describedBy="freq-help" />
+          <NumberField label="Low" value={freq.min} onChange={(v) => onFreq({ ...freq, min: v })} step={0.05} max={MAX_RATE} describedBy="freq-help" />
+          <NumberField label="Most likely" value={freq.likely} onChange={(v) => onFreq({ ...freq, likely: v })} step={0.05} max={MAX_RATE} describedBy="freq-help" />
+          <NumberField label="High" value={freq.max} onChange={(v) => onFreq({ ...freq, max: v })} step={0.05} max={MAX_RATE} describedBy="freq-help" />
         </div>
         <p id="freq-help" className="help" data-warn={!fOrder || undefined}>
           {fOrder

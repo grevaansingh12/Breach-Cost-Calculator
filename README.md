@@ -46,9 +46,10 @@ Everything else is a labeled assumption for a fictional company: the breach rate
 
 ## Security & privacy
 
-- Runs entirely in the browser: no backend, no API keys, no accounts, no storage.
-- **No third-party requests.** The font is self-hosted, and a Content Security Policy (`connect-src 'none'`, `script-src 'self'`) enforces it.
-- External links use `rel="noopener noreferrer"`; the page sends no referrer.
+- Runs entirely in the browser: no backend, no API keys, no accounts, no storage, no network calls.
+- **Strict Content Security Policy** (`default-src 'none'`, `connect-src 'none'`, no inline styles) with **Trusted Types** enforced, so HTML-injection sinks are blocked even if a future change introduced one.
+- **Hardened deploy pipeline:** actions pinned to commit SHAs, least-privilege job permissions, npm install scripts disabled, a dependency-audit gate, and Dependabot.
+- Threat model, review findings and the one accepted risk (framing, which GitHub Pages can't block) are in [SECURITY.md](SECURITY.md).
 
 ## Accessibility
 
